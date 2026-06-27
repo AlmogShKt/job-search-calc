@@ -6,6 +6,36 @@
 (function () {
   "use strict";
 
+  const COURSE_URL = "https://cs24.co.il/courses/83";
+  const COMMUNITY_URL = "https://linktr.ee/AlmogZeroToHero";
+  const COURSE_BASE_DATE = new Date(2026, 5, 1);
+  const COURSE_BASE_STUDENTS = 230;
+  const COURSE_MONTHLY_GROWTH = 8;
+
+  function getCourseStudentCount(referenceDate = new Date()) {
+    const monthsSinceBase = Math.max(
+      0,
+      (referenceDate.getFullYear() - COURSE_BASE_DATE.getFullYear()) * 12 +
+        (referenceDate.getMonth() - COURSE_BASE_DATE.getMonth()),
+    );
+
+    return COURSE_BASE_STUDENTS + monthsSinceBase * COURSE_MONTHLY_GROWTH;
+  }
+
+  function getCourseProofText() {
+    return `⭐ מעל ${getCourseStudentCount()} סטודנטים כבר רכשו`;
+  }
+
+  function updateMarketingCopy() {
+    const proofText = getCourseProofText();
+
+    document
+      .querySelectorAll(".header-banner-proof, .ad-banner-social")
+      .forEach((element) => {
+        element.textContent = proofText;
+      });
+  }
+
   // ── Score Configuration ──
   const SCORE_MAP = {
     intro_cs: { label: "מבוא למדעי המחשב", points: 20, category: "course" },
@@ -436,16 +466,16 @@
       ${
         config.cta
           ? `
-      <a href="https://www.univeli.com/course/prepare-me-for-high-tech" target="_blank" rel="noopener" class="ad-banner">
+      <a href="${COURSE_URL}" target="_blank" rel="noopener" class="ad-banner">
         <img src="assets/banner.jpg" alt="Zero To Hero – קורס הכנה להייטק" class="ad-banner-img" />
         <div class="ad-banner-content">
           <span class="ad-banner-badge">קורס מלא</span>
           <p class="ad-banner-title">רוצה לדעת בדיוק איך להתכונן נכון?</p>
-          <p class="ad-banner-social">⭐ מעל 160 סטודנטים כבר רכשו</p>
+          <p class="ad-banner-social">${getCourseProofText()}</p>
           <p class="ad-banner-sub">לקורס המלא →</p>
         </div>
       </a>
-      <a href="https://linktr.ee/AlmogZeroToHero" target="_blank" rel="noopener" class="community-link">
+      <a href="${COMMUNITY_URL}" target="_blank" rel="noopener" class="community-link">
         👥 הצטרפו לקהילה שלנו – טיפים, שיתוף ותמיכה
       </a>
       `
@@ -732,6 +762,7 @@
   function init() {
     initTheme();
     initEvents();
+    updateMarketingCopy();
     updateProgress("gate");
   }
 
